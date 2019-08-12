@@ -7,6 +7,7 @@ join repository_team as rt
 	on rt.repository_current_state_id = rcs.repository_current_state_id
 join repository_snapshot as rs
   on rs.repository_current_state_id = rcs.repository_current_state_id
+  -- Only look at current data
   and rs.window_ends_on is null
 join repository_dependency as rd
   on rd.repository_snapshot_id = rs.repository_snapshot_id
