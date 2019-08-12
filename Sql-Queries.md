@@ -4,7 +4,7 @@
 SELECT rcs.name
 FROM repository_current_state as rcs
 join repository_team as rt
-	on rt.repository_current_state_id = rcs.repository_current_state_id
+  on rt.repository_current_state_id = rcs.repository_current_state_id
 join repository_snapshot as rs
   on rs.repository_current_state_id = rcs.repository_current_state_id
   -- Only look at current data
